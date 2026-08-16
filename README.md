@@ -65,12 +65,28 @@ components/
 data/portfolio.ts     # All editable content
 ```
 
-## Deploy on Vercel
+## Deploy
 
-1. Push the repo to GitHub.
-2. Import the project in [Vercel](https://vercel.com/new).
-3. Set `NEXT_PUBLIC_SITE_URL` to your production domain.
-4. Deploy. The App Router build is production-ready with no extra config.
+### GitHub Pages
+
+Pushes to `main` publish automatically.
+
+Live site: [https://ashmhmd25321.github.io/luxury-portfolio](https://ashmhmd25321.github.io/luxury-portfolio)
+
+The workflow in `.github/workflows/deploy.yml` builds a static export and deploys it. Preview the export locally:
+
+```bash
+GITHUB_PAGES=true npm run build
+npx serve out
+```
+
+### Vercel
+
+1. Import the project in [Vercel](https://vercel.com/new).
+2. Set `NEXT_PUBLIC_SITE_URL` to your production domain.
+3. Deploy.
+
+On Vercel, omit `GITHUB_PAGES` so the app is served from the domain root.
 
 ## Notes
 

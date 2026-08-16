@@ -1,6 +1,11 @@
+const isGithubPages = process.env.GITHUB_PAGES === "true";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "export",
+  trailingSlash: true,
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -8,6 +13,12 @@ const nextConfig = {
       },
     ],
   },
+  ...(isGithubPages
+    ? {
+        basePath: "/luxury-portfolio",
+        assetPrefix: "/luxury-portfolio",
+      }
+    : {}),
   webpack: (config, { dev }) => {
     if (dev) {
       config.watchOptions = {
